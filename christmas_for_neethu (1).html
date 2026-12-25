@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <meta name="description" content="A little Christmas surprise made especially for Neethu.">
+  <title>Merry Christmas, Neethu! ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #f7a9bd;
+      --rose: #e87998;
+      --deep-rose: #b94d70;
+      --cream: #fffaf4;
+      --ink: #59424b;
+      --green: #668b70;
+      --gold: #f3ca78;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      color: var(--ink); font-family: "Quicksand", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.95), transparent 35%),
+        radial-gradient(ellipse at 85% 80%, rgba(255,213,225,.8), transparent 38%),
+        linear-gradient(145deg, #fff4f5, #ffe8ee 48%, #fff7e9);
+      display: grid; place-items: center; padding: 76px 18px 38px;
+    }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .garland { position: fixed; z-index: 3; top: 0; left: 0; right: 0; height: 48px; display: flex; justify-content: space-around; align-items: flex-start; pointer-events: none; }
+    .garland:before { content:""; position:absolute; top:-18px; left:-2%; width:104%; height:48px; border-bottom:2px solid rgba(111,133,102,.55); border-radius:0 0 50% 50%; }
+    .bulb { position:relative; margin-top: 15px; width:12px; height:17px; border-radius: 45% 45% 55% 55%; background:var(--c); box-shadow:0 0 12px var(--c); animation: glow 1.8s ease-in-out infinite alternate; animation-delay:var(--d); }
+    .bulb:before { content:""; position:absolute; width:6px; height:5px; background:#72816c; left:3px; top:-4px; border-radius:2px; }
+    @keyframes glow { to { opacity:.48; transform:scale(.88); filter:brightness(.9); } }
+    .card {
+      position:relative; z-index:1; width:min(100%, 720px); padding:clamp(28px, 6vw, 54px);
+      text-align:center; border:1px solid rgba(255,255,255,.9); border-radius:32px;
+      background:rgba(255,255,255,.69); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      box-shadow:0 24px 70px rgba(177,104,129,.18), inset 0 1px 0 white;
+      animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes arrive { from { opacity:0; transform:translateY(22px) scale(.98); } to { opacity:1; transform:none; } }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 15px; border-radius:99px; color:var(--deep-rose); background:#fff0f4; border:1px solid #f9d4df; font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:15px 0 4px; color:var(--deep-rose); font: clamp(3.5rem, 11vw, 6.2rem)/1 "Sacramento", cursive; font-weight:400; text-shadow:0 3px 0 white; }
+    .subtitle { margin:8px 0 22px; font-size:clamp(1rem, 3vw, 1.2rem); font-weight:600; color:#8e6875; }
+    .divider { display:flex; align-items:center; gap:14px; width:min(280px, 75%); margin:0 auto 22px; color:#e6a2b4; }
+    .divider:before,.divider:after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,#e7a9b9,transparent); }
+    .wish { max-width:550px; margin:0 auto 20px; font-size:1.02rem; line-height:1.9; color:#705964; }
+    .wish strong { color:var(--deep-rose); }
+    .tiny-note { color:#a17e89; font-size:.9rem; margin:0 0 12px; }
+    .gift-area { padding-top:8px; }
+    .prompt { margin:0 0 12px; color:#a34f6e; font-weight:700; font-size:.96rem; }
+    .gift-button { display:block; width:170px; height:165px; margin:0 auto; position:relative; border:0; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; animation:bob 2.8s ease-in-out infinite; }
+    .gift-button:focus-visible,.btn:focus-visible { outline:3px solid #b94d70; outline-offset:5px; }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-9px) rotate(1.5deg)} }
+    .gift-body { position:absolute; width:138px; height:94px; left:16px; bottom:7px; border-radius:8px 8px 15px 15px; background:linear-gradient(135deg,#f28ca8,#df6488); box-shadow:0 14px 22px rgba(179,82,115,.24); }
+    .gift-body:before { content:""; position:absolute; left:57px; top:0; width:24px; height:100%; background:linear-gradient(90deg,#f7d98f,#fff0bd,#e9bd68); }
+    .gift-lid { position:absolute; z-index:2; left:8px; top:44px; width:154px; height:31px; border-radius:9px; background:linear-gradient(135deg,#f59bb2,#d9577d); box-shadow:0 6px 12px rgba(160,65,99,.22); transition:transform .75s cubic-bezier(.2,1.4,.4,1), opacity .5s; }
+    .gift-lid:before { content:""; position:absolute; left:65px; width:24px; height:100%; background:linear-gradient(90deg,#f7d98f,#fff0bd,#e9bd68); }
+    .bow { position:absolute; width:68px; height:34px; left:43px; top:-27px; }
+    .bow:before,.bow:after { content:""; position:absolute; width:37px; height:27px; border:7px solid #f4d28a; border-radius:50% 50% 10% 50%; }
+    .bow:before { left:0; transform:rotate(20deg); } .bow:after { right:0; transform:scaleX(-1) rotate(20deg); }
+    .gift-button.opened { animation:none; cursor:default; }
+    .gift-button.opened .gift-lid { transform:translate(-34px,-72px) rotate(-38deg); opacity:.92; }
+    .gift-glow { position:absolute; width:150px; height:150px; left:10px; top:-4px; border-radius:50%; background:radial-gradient(circle,rgba(255,225,151,.8),rgba(255,206,219,.25) 48%,transparent 72%); opacity:0; transform:scale(.4); transition:.7s; pointer-events:none; }
+    .gift-button.opened .gift-glow { opacity:1; transform:scale(1.25); }
+    .reveal { display:grid; grid-template-rows:0fr; opacity:0; transform:translateY(12px); transition:grid-template-rows .65s ease,opacity .5s ease,transform .5s ease; }
+    .reveal.show { grid-template-rows:1fr; opacity:1; transform:none; margin-top:18px; }
+    .reveal-inner { overflow:hidden; }
+    .voucher { position:relative; padding:25px 22px 22px; border-radius:22px; background:linear-gradient(145deg,#fffdf7,#fff0e9); border:2px dashed #e9b9a8; box-shadow:0 12px 30px rgba(177,104,129,.12); }
+    .voucher-label { display:inline-block; padding:6px 12px; border-radius:99px; background:#fce3e9; color:#a34f6e; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .emoji { display:block; font-size:2.5rem; margin:10px 0 4px; }
+    .voucher h2 { margin:0 0 8px; color:#a34f6e; font:600 clamp(1.35rem,4vw,1.8rem) "Quicksand",sans-serif; }
+    .voucher p { max-width:500px; margin:0 auto 18px; color:#735c62; line-height:1.75; }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .btn { border:0; border-radius:99px; padding:11px 17px; font:700 .88rem "Quicksand",sans-serif; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 7px 16px rgba(153,80,107,.16); }
+    .primary { color:white; background:linear-gradient(135deg,#e87998,#c9567b); }
+    .secondary { color:#63836b; background:#edf5ed; border:1px solid #cfe0d0; }
+    footer { position:relative; z-index:1; margin-top:22px; color:#a17e89; font-size:.83rem; text-align:center; }
+    .heart { display:inline-block; color:#e87998; animation:heartbeat 1.3s infinite; }
+    @keyframes heartbeat { 50% { transform:scale(1.28); } }
+    .confetti { position:fixed; z-index:9; width:9px; height:12px; border-radius:3px; pointer-events:none; animation:burst 1.5s ease-out forwards; }
+    @keyframes burst { to { transform:translate(var(--x),var(--y)) rotate(var(--r)); opacity:0; } }
+    @media(max-width:520px) { body{padding:68px 13px 25px}.card{border-radius:25px;padding:30px 19px}.wish{font-size:.96rem}.voucher{padding:22px 15px}.gift-button{transform:scale(.95)} }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true">
+    <i class="bulb" style="--c:#ff8eaa;--d:0s"></i><i class="bulb" style="--c:#f6cd79;--d:.2s"></i>
+    <i class="bulb" style="--c:#8fbd91;--d:.4s"></i><i class="bulb" style="--c:#b7a2e5;--d:.6s"></i>
+    <i class="bulb" style="--c:#ff8eaa;--d:.8s"></i><i class="bulb" style="--c:#f6cd79;--d:1s"></i>
+    <i class="bulb" style="--c:#8fbd91;--d:1.2s"></i><i class="bulb" style="--c:#b7a2e5;--d:1.4s"></i>
+    <i class="bulb" style="--c:#ff8eaa;--d:1.6s"></i><i class="bulb" style="--c:#f6cd79;--d:1.8s"></i>
+  </div>
+
+  <main class="card">
+    <div class="eyebrow">✦ A little Christmas surprise ✦</div>
+    <h1>Merry Christmas</h1>
+    <p class="subtitle">Especially for you, Neethu ♡</p>
+    <div class="divider" aria-hidden="true">❄</div>
+    <p class="wish">
+      Hey Neethu,<br>
+      I hope your Christmas is filled with the kind of happiness that stays long after the decorations come down.
+      May your days be soft, your worries feel lighter, and your heart find a hundred little reasons to smile.
+      <strong>You deserve all the warmth, kindness, and beautiful surprises life has to offer.</strong>
+      Thank you for being someone who makes the world feel a little brighter. Have the sweetest Christmas!
+    </p>
+    <p class="tiny-note">And because one Christmas wish didn't feel like enough…</p>
+
+    <section class="gift-area" aria-label="Interactive Christmas gift">
+      <p class="prompt" id="prompt">There's a tiny surprise waiting for you. Tap the gift to open it!</p>
+      <button class="gift-button" id="giftBox" type="button" aria-label="Open Neethu's Christmas gift" aria-expanded="false">
+        <span class="gift-glow"></span><span class="gift-lid"><span class="bow"></span></span><span class="gift-body"></span>
+      </button>
+      <div class="reveal" id="reveal" aria-live="polite" aria-hidden="true">
+        <div class="reveal-inner">
+          <div class="voucher">
+            <span class="voucher-label">A little gift for you</span>
+            <span class="emoji" id="giftEmoji">☕</span>
+            <h2 id="giftTitle">A Cozy Little Happiness Date</h2>
+            <p id="giftMessage">This is your invitation to a warm drink, something delicious, lots of laughter, and a conversation with no need to watch the time. Redeem whenever you like. ♡</p>
+            <div class="actions">
+              <button class="btn primary" id="nextGift" type="button">Another little surprise ✨</button>
+              <button class="btn secondary" id="rewrap" type="button">Wrap it again 🎀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Made with a little extra love <span class="heart">♥</span> for Neethu · Merry Christmas!</footer>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      let flakes = [], width = 0, height = 0, frame = 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px"; canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(95, Math.floor(width / 9));
+        flakes = Array.from({length:count}, () => ({
+          x:Math.random()*width, y:Math.random()*height,
+          r:Math.random()*2.3+.7, vy:Math.random()*.75+.25,
+          vx:Math.random()*.45-.22, alpha:Math.random()*.45+.25,
+          phase:Math.random()*Math.PI*2
+        }));
+      }
+      function snow() {
+        ctx.clearRect(0,0,width,height);
+        for (const f of flakes) {
+          ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+          ctx.fillStyle = `rgba(255,255,255,${f.alpha})`; ctx.fill();
+          f.y += f.vy; f.x += f.vx + Math.sin(f.y*.012+f.phase)*.18;
+          if(f.y > height+5){f.y=-5;f.x=Math.random()*width;}
+          if(f.x > width+5)f.x=-5; if(f.x < -5)f.x=width+5;
+        }
+        if (!reducedMotion) frame = requestAnimationFrame(snow);
+      }
+      resize(); snow();
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { resize(); if(reducedMotion)snow(); },120);
+      });
+
+      const gifts = [
+        {emoji:"☕",title:"A Cozy Little Happiness Date",message:"This is your invitation to a warm drink, something delicious, lots of laughter, and a conversation with no need to watch the time. Redeem whenever you like. ♡"},
+        {emoji:"🎬",title:"A Movie Night, Just the Way You Like It",message:"One comfy movie night, your favourite snacks, a cosy blanket, and absolutely no responsibilities. You pick the movie; the good memories come included."},
+        {emoji:"🌷",title:"A Bouquet of Little Wishes",message:"May you always find courage when things feel difficult, peace when life gets noisy, and people who remind you how wonderful you are."},
+        {emoji:"🍰",title:"A Sweet Treat on Me",message:"A treat of your choice, a little celebration for no particular reason, and a reminder that ordinary days deserve a little sweetness too."},
+        {emoji:"💌",title:"One Tiny Reminder",message:"No matter how busy life gets, never forget that you matter, you are appreciated, and you deserve genuinely lovely things. Keep smiling, Neethu. ♡"}
+      ];
+      let index = 0;
+      const box = document.getElementById("giftBox");
+      const prompt = document.getElementById("prompt");
+      const reveal = document.getElementById("reveal");
+      const emoji = document.getElementById("giftEmoji");
+      const title = document.getElementById("giftTitle");
+      const message = document.getElementById("giftMessage");
+
+      function renderGift() {
+        const gift = gifts[index];
+        emoji.textContent = gift.emoji;
+        title.textContent = gift.title;
+        message.textContent = gift.message;
+      }
+      function confetti(origin) {
+        if (reducedMotion) return;
+        const rect = origin.getBoundingClientRect();
+        const colors = ["#f7a9bd","#f3ca78","#8fbd91","#c4b3ed","#ffffff"];
+        for(let i=0;i<44;i++){
+          const bit = document.createElement("span");
+          bit.className = "confetti";
+          const angle = Math.PI*2*i/44 + (Math.random()-.5)*.35;
+          const distance = 75 + Math.random()*145;
+          bit.style.left = (rect.left+rect.width/2)+"px";
+          bit.style.top = (rect.top+rect.height/2)+"px";
+          bit.style.background = colors[i%colors.length];
+          bit.style.setProperty("--x",Math.cos(angle)*distance+"px");
+          bit.style.setProperty("--y",(Math.sin(angle)*distance-35)+"px");
+          bit.style.setProperty("--r",(Math.random()*500-250)+"deg");
+          document.body.appendChild(bit);
+          bit.addEventListener("animationend",()=>bit.remove(),{once:true});
+        }
+      }
+      function openGift() {
+        if(box.classList.contains("opened")) return;
+        renderGift();
+        box.classList.add("opened");
+        box.setAttribute("aria-expanded","true");
+        prompt.textContent = "Yay! A little bundle of Christmas happiness for you, Neethu! ♡";
+        reveal.classList.add("show");
+        reveal.setAttribute("aria-hidden","false");
+        confetti(box);
+      }
+      box.addEventListener("click",openGift);
+      document.getElementById("nextGift").addEventListener("click",()=>{
+        index = (index+1)%gifts.length; renderGift(); confetti(reveal);
+      });
+      document.getElementById("rewrap").addEventListener("click",()=>{
+        box.classList.remove("opened");
+        box.setAttribute("aria-expanded","false");
+        reveal.classList.remove("show");
+        reveal.setAttribute("aria-hidden","true");
+        prompt.textContent = "There's a tiny surprise waiting for you. Tap the gift to open it!";
+        box.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
